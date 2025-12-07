@@ -1,0 +1,132 @@
+<template>
+    <lightning-card title="Dynamic Object Preview">
+
+        <div class="slds-m-around_medium small-container">
+            
+            <lightning-input
+                class="searchbox"
+                type="search"
+                value={selectedOption}
+                placeholder="Search objects..."
+                onchange={handleSearchKeyChange}
+                onfocus={showDropdown}
+                onblur={hideDropdownWithDelay}>
+            </lightning-input>
+
+            <template if:true={showDropdownList}>
+                <div class="filter-list-box">
+                    <ul>
+                        <template for:each={filteredObjects} for:item="obj">
+                            <li
+                                key={obj.value}
+                                class="slds-dropdown__item object-list"
+                                data-id={obj.value}
+                                data-label={obj.label}
+                                onclick={selectObject}>
+                                {obj.label}
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={pathItems.length}>
+            <div class="path-container slds-m-around_medium">
+                <template for:each={pathItems} for:item="item">
+                    <span key={item.name} class="path-item">
+                        {item.name}
+                        <template if:false={item.isLast}>
+                            <span class="path-separator"> &gt; </span>
+                        </template>
+                    </span>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={fieldPanels.length}>
+            <div class="slds-m-around_medium fields-container">
+                <template for:each={fieldPanels} for:item="panel">
+                    <c-field-panel
+                        key={panel.objectApiName}
+                        object-api-name={panel.objectApiName}
+                        object-label={panel.objectLabel}
+                        onfieldselect={handleFieldSelect}>
+                    </c-field-panel>
+                </template>
+            </div>
+
+            <!-- Field Button -->
+            <div class="field-select slds-m-around_small">
+                <button
+                    class="add-button"
+                    onclick={handleAddClick}
+                    disabled={isDisabled}>
+                    Add Fields
+                </button>
+                <!-- Selected Fields -->
+                <template if:true={generatedQuery}>
+                    <pre style="white-space: pre-wrap; font-size:12px; padding:8px; border-radius:4px;">
+                        {generatedQuery}
+                    </pre>
+                </template>
+            </div>
+        </template>
+
+
+        <!-- Table -->
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+    <thead>
+        <tr>
+            <template for:each={columnLabels} for:item="col">
+                <th key={col}>{col}</th>
+            </template>
+        </tr>
+    </thead>
+
+    <tbody>
+        <template for:each={tableData} for:item="row">
+            <tr key={row.id}>
+                <template for:each={row.cells} for:item="cell">
+                    <td key={cell}>{cell}</td>
+                </template>
+            </tr>
+        </template>
+    </tbody>
+</table>
+
+
+
+        <!-- Modal -->
+        <template if:true={openModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container custom-modal-width">
+
+                    <header>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            variant="bare-inverse"
+                            alternative-text="close"
+                            onclick={closeModal}
+                            class="slds-modal__close">
+                        </lightning-button-icon>
+                    </header>
+
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <c-email-preview
+                            selectedrecords={selectedRecords}
+                            selectedfields={selectedFields}
+                            selectedobject={selectedOption}
+                            pdfurl={pdfUrl}
+                            recordids={recordId}>
+                        </c-email-preview>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </lightning-card>
+</template>

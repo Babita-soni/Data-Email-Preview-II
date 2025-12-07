@@ -1,0 +1,28 @@
+<apex:page controller="SelectedRecordsPdfController" renderAs="pdf" showHeader="false">
+    <apex:variable var="counter" value="{!0}" />
+    <h1 style="text-align:center;">Record Preview</h1>
+    <hr/>
+
+    <apex:repeat value="{!recordDataList}" var="record">
+        <apex:variable var="counter" value="{!counter + 1}" />
+        <h2>Record {!counter}:</h2>
+        <p><b>Object:</b> {!objectName}</p>
+
+        <table border="1" cellpadding="4" cellspacing="0" width="100%">
+            <tr style="background-color:#f2f2f2;">
+                <th align="left">Field Name</th>
+                <th align="left">Value</th>
+            </tr>
+
+            <apex:repeat value="{!fieldList}" var="fieldName">
+                <tr>
+                    <td><b>{!fieldName}</b></td>
+                    <td>
+                        <apex:outputText value="{!IF(ISNULL(record[fieldName]), '', record[fieldName])}" />
+                    </td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <br/>
+    </apex:repeat>
+</apex:page>

@@ -1,0 +1,60 @@
+<template>
+    <section class="scrollable-section">
+
+        <!-- <h2 class="section-title">{objectLabel} Fields</h2> -->
+
+        <!-- Search -->
+        <div class="custom-search">
+            <input 
+                type="text" 
+                class="search-input" 
+                placeholder="Search fields..."
+                value={searchKey}
+                oninput={handleSearchChange}
+            />
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="toggle-container">
+            <button class={parentButtonClass} onclick={toggleParent}>Parent Fields</button>
+            <button class={childButtonClass} onclick={toggleChild}>Child Objects</button>
+        </div>
+
+        <!-- Field List -->
+        <template for:each={filteredList} for:item="field">
+
+            <div key={field.value}
+                class="field-item"
+                data-value={field.value}
+                data-lookup-to={field.lookupTo}
+                data-is-lookup={field.isLookup}
+                data-is-child={field.isChild}
+                onclick={handleFieldClick}>
+
+
+                <span class="field-label">{field.label}</span>
+
+                <!-- Lookup Arrow -->
+                <template if:true={field.showLookupArrow}>
+                    <lightning-icon 
+                        icon-name="utility:chevronright" 
+                        size="x-small"
+                        class="arrow-icon">
+                    </lightning-icon>
+                </template>
+
+                <!-- Child Arrow -->
+                <template if:true={field.showChildArrow}>
+                    <lightning-icon 
+                        icon-name="utility:chevronright" 
+                        size="x-small"
+                        class="arrow-icon-child">
+                    </lightning-icon>
+                </template>
+
+            </div>
+
+        </template>
+
+    </section>
+</template>
